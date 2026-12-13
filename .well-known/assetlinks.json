@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cityrunners.android",
+      "sha256_cert_fingerprints": [
+        "21:6B:2F:4F:87:E8:31:4B:F2:03:08:7A:EA:33:E1:1C:E9:0D:CC:29:E5:59:5D:80:90:DE:93:A9:51:C6:B9:B9"
+      ]
+    }
+  }
+]
