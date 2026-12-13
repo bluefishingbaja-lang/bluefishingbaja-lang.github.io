@@ -16,7 +16,9 @@
 <p id="intro">Abre el enlace completo que recibiste por WhatsApp o SMS.</p>
 <a id="open" hidden>Ir al reto</a>
 <section id="fallback" hidden>
-<p>Si tu navegador no abre la app, copia la invitación y pégala en Retos → Tengo un código.</p>
+<p>Si estás dentro de WhatsApp y el botón no responde, abre el menú ⋮ del navegador y elige <strong>Abrir en Chrome</strong> o <strong>Abrir en el navegador</strong>.</p>
+<a id="alternate" hidden>Abrir Coffee Racer con otro enlace</a>
+<p>También puedes copiar la invitación y pegarla en Coffee Racer → Retos → Tengo un código.</p>
 <button type="button" id="copy">Copiar invitación</button>
 <p id="status" role="status"></p>
 <textarea id="code" aria-label="Invitación" readonly hidden></textarea>
@@ -27,7 +29,15 @@ const token = location.hash.slice(1);
 const element = id => document.getElementById(id);
 if (/^[A-Za-z0-9_-]{1,2048}$/.test(token)) {
   element('intro').textContent = 'Abre la invitación para ver el reto en Coffee Racer.';
-  element('open').href = 'coffeeracer://reto/invitar/' + token;
+  const appLink = 'coffeeracer://reto/invitar/' + token;
+  const android = /Android/i.test(navigator.userAgent);
+  element('open').href = android
+    ? 'intent://reto/invitar/' + token + '#Intent;scheme=coffeeracer;package=com.cityrunners.android;end'
+    : appLink;
+  if (android) {
+    element('alternate').href = appLink;
+    element('alternate').hidden = false;
+  }
   element('open').hidden = false;
   element('fallback').hidden = false;
   element('copy').addEventListener('click', async () => {
