@@ -1,59 +1,20 @@
 <!doctype html>
-<html lang="es-MX">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
-<title>Ir al reto · Coffee Racer</title>
-<style>
-:root{color-scheme:dark;font:1rem system-ui,sans-serif;color:#ecf2ee;background:#0c110e}body{margin:0;min-height:100svh;display:grid;place-items:center}main{width:min(28rem,calc(100% - 2rem));box-sizing:border-box;padding:1.5rem;border:1px solid #655220;border-radius:1.25rem;background:#232118}h1{color:#ffd32a;margin:0}p{line-height:1.5}a,button{display:block;box-sizing:border-box;width:100%;padding:.875rem;margin:.75rem 0;border:1px solid #ffd32a;border-radius:.75rem;text-align:center;text-decoration:none;font:inherit;font-weight:700}a{background:#ffd32a;color:#0c110e}button{background:transparent;color:#ffd32a}[hidden]{display:none!important}textarea{box-sizing:border-box;width:100%;min-height:5rem;color:inherit;background:#151912}
-</style>
-</head>
-<body>
-<main>
-<h1>Coffee Racer</h1>
-<p id="intro">Abre el enlace completo que recibiste por WhatsApp o SMS.</p>
-<a id="open" hidden>Ir al reto</a>
-<section id="fallback" hidden>
-<p>Si estás dentro de WhatsApp y el botón no responde, abre el menú ⋮ del navegador y elige <strong>Abrir en Chrome</strong> o <strong>Abrir en el navegador</strong>.</p>
-<a id="alternate" hidden>Abrir Coffee Racer con otro enlace</a>
-<p>También puedes copiar la invitación y pegarla en Coffee Racer → Retos → Tengo un código.</p>
-<button type="button" id="copy">Copiar invitación</button>
-<p id="status" role="status"></p>
-<textarea id="code" aria-label="Invitación" readonly hidden></textarea>
-</section>
-</main>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>Ir al reto · Coffee Runners</title>
+<style>:root{color-scheme:dark;color:#f1f4f4;background:#141719;font:1rem system-ui}body{margin:0;min-height:100svh;display:grid;place-items:center}main{box-sizing:border-box;width:min(28rem,calc(100% - 2rem));padding:1.5rem;background:#202527;border:1px solid #41494b;border-radius:1.25rem}h1{color:#c6f65a;margin:0}p{line-height:1.5}a{display:block;padding:1rem;text-align:center;border-radius:.8rem;background:#c6f65a;color:#141719;font-weight:bold;text-decoration:none}small{color:#b3bfc1}[hidden]{display:none!important}</style></head>
+<body><main><h1>Coffee Runners</h1><h2>Invitación a un reto</h2><p id="message">La invitación no contiene un identificador de reto. Pídele al organizador que vuelva a compartirla.</p><a id="open" hidden>Ir al reto</a><p id="help" hidden><small>Si no se abre automáticamente, pulsa «Ir al reto». Si WhatsApp no permite abrir la aplicación, abre este enlace en Safari o Chrome. Necesitas tener Coffee Runners instalado y actualizado.</small></p></main>
 <script>
-const token = location.hash.slice(1);
-const element = id => document.getElementById(id);
-if (/^[A-Za-z0-9_-]{1,2048}$/.test(token)) {
-  element('intro').textContent = 'Abre la invitación para ver el reto en Coffee Racer.';
-  const appLink = 'coffeeracer-app://reto/invitar/' + token;
-  const android = /Android/i.test(navigator.userAgent);
-  element('open').href = android
-    ? 'intent://reto/invitar/' + token + '#Intent;scheme=coffeeracer-app;package=com.coffeeracer.android;end'
-    : appLink;
-  if (android) {
-    element('alternate').href = appLink;
-    element('alternate').hidden = false;
-  }
-  element('open').hidden = false;
-  element('fallback').hidden = false;
-  element('copy').addEventListener('click', async () => {
-    const value = 'CR1-' + token;
-    try {
-      await navigator.clipboard.writeText(value);
-      element('status').textContent = 'Invitación copiada.';
-    } catch {
-      const field = element('code');
-      field.hidden = false;
-      field.value = value;
-      field.select();
-      element('status').textContent = 'Selecciona y copia la invitación.';
-    }
-  });
+const params=new URLSearchParams(location.search);
+const id=params.get('reto');
+const old=params.get('token')||location.hash.slice(1);
+const validId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id||'');
+const validOld=/^[A-Za-z0-9_-]{1,2048}$/.test(old||'');
+if(validId||validOld){
+ const key=validId?id:old;
+ const link='coffeeracer-app://reto/invitar/'+key;
+ const open=document.getElementById('open');
+ open.href=/Android/i.test(navigator.userAgent)?'intent://reto/invitar/'+key+'#Intent;scheme=coffeeracer-app;package=com.coffeeracer.android;end':link;
+ open.hidden=false;document.getElementById('help').hidden=false;
+ document.getElementById('message').textContent='Abre Coffee Runners para aceptar o rechazar el reto.';
+ if(/iPhone|iPad|iPod/i.test(navigator.userAgent)) location.replace(link);
 }
-</script>
-</body>
-</html>
+</script></body></html>
