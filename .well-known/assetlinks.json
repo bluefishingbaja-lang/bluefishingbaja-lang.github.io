@@ -19,7 +19,10 @@
       "namespace": "android_app",
       "package_name": "com.coffeeracer.android",
       "sha256_cert_fingerprints": [
-        "21:6B:2F:4F:87:E8:31:4B:F2:03:08:7A:EA:33:E1:1C:E9:0D:CC:29:E5:59:5D:80:90:DE:93:A9:51:C6:B9:B9"
+        "21:6B:2F:4F:87:E8:31:4B:F2:03:08:7A:EA:33:E1:1C:E9:0D:CC:29:E5:59:5D:80:90:DE:93:A9:51:C6:B9:B9",
+        "63:4A:FE:4C:43:46:F3:B6:B6:47:ED:6D:81:5E:4F:D6:90:61:D9:8A:F0:69:C0:2E:98:E5:37:4B:B7:7B:76:5C",
+        "E6:55:74:A8:87:3F:23:8E:0B:C5:59:A0:CD:70:47:24:F7:6F:A8:0B:04:77:3D:8D:76:69:A5:D6:D5:DB:42:CD",
+        "02:E1:03:EF:DF:B4:9C:B8:3A:D8:EA:0E:47:F3:D5:52:18:EE:9E:2D:D8:13:51:78:52:CF:30:3E:EE:7C:6F:B9"
       ]
     }
   }
